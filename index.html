@@ -274,6 +274,34 @@
   .fact-row .k{color:var(--text-dim);font-family:var(--mono);font-size:11.5px;letter-spacing:0.05em;flex-shrink:0;}
   .fact-row .v{color:var(--text);text-align:right;}
 
+  /* Expandable personal story inside About */
+  .about-more{margin-top:32px;}
+  .about-more-btn{
+    width:100%;text-align:left;cursor:pointer;
+    background:var(--bg-card);border:1px solid var(--border-strong);border-radius:14px;
+    padding:18px 24px;color:var(--text);font-family:var(--display);font-size:16.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    transition:all .25s ease;box-shadow:var(--shadow-card);
+  }
+  .about-more-btn:hover{border-color:var(--accent);background:rgba(56,189,248,0.06);}
+  .about-more-btn .hint{
+    font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--accent);
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .about-more-btn .chev{transition:transform .25s ease;display:inline-block;}
+  .about-more.open .about-more-btn{border-color:var(--accent);border-bottom-left-radius:0;border-bottom-right-radius:0;}
+  .about-more.open .about-more-btn .chev{transform:rotate(90deg);}
+  .about-more-body{
+    max-height:0;overflow:hidden;transition:max-height .45s ease;
+    background:var(--bg-card);border:1px solid var(--border);border-top:none;
+    border-bottom-left-radius:14px;border-bottom-right-radius:14px;
+  }
+  .about-more.open .about-more-body{max-height:1100px;border-color:var(--accent);}
+  .about-more-inner{padding:24px;border-top:1px dashed var(--border);}
+  .about-more-inner p{color:var(--text-muted);font-size:14.8px;margin-bottom:14px;line-height:1.72;}
+  .about-more-inner p:last-child{margin-bottom:0;}
+  .about-more-inner strong{color:var(--text);}
+
   /* EXPERIENCE */
   .timeline{position:relative;padding-left:34px;border-left:1px solid var(--border);}
   .tl-item{
@@ -403,8 +431,28 @@
   .dashboard-slot:hover{border-color:var(--accent);transform:translateY(-3px);}
   .dashboard-slot--live{border-color:rgba(56,189,248,0.28);}
   .dashboard-thumb--img{aspect-ratio:16/10;overflow:hidden;background:var(--bg-card-2);}
-  .dashboard-thumb--img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease;}
+  .dashboard-thumb--img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease;cursor:zoom-in;}
   .dashboard-slot:hover .dashboard-thumb--img img{transform:scale(1.04);}
+
+  /* 2x2 zoomable gallery for DigiCare-IT dashboard */
+  .dash-gallery{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;
+    background:var(--bg-card-2);border-bottom:1px solid var(--border);
+  }
+  .dash-gallery-item{
+    position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--border);
+    background:var(--bg);cursor:zoom-in;aspect-ratio:16/9;
+  }
+  .dash-gallery-item img{
+    width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease;
+  }
+  .dash-gallery-item:hover{border-color:var(--accent);}
+  .dash-gallery-item:hover img{transform:scale(1.05);}
+  .dash-gallery-cap{
+    position:absolute;left:6px;bottom:6px;font-family:var(--mono);font-size:10px;
+    padding:2px 7px;border-radius:6px;background:rgba(6,8,13,0.82);color:var(--text);
+    border:1px solid var(--border);pointer-events:none;
+  }
 
   /* Custom UI preview header for Live Web Dashboards */
   .live-preview-banner{
@@ -646,6 +694,7 @@
     content:'';position:absolute;top:0;left:0;right:0;height:2px;
     background:linear-gradient(90deg, var(--accent), var(--accent-2));
   }
+  .proj-card--wide{grid-column:1 / -1;}
   .proj-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
   .proj-tag{
     font-family:var(--mono);font-size:10.5px;letter-spacing:0.06em;color:var(--accent);
@@ -779,7 +828,7 @@
       <div>
         <div class="hero-eyebrow"><span class="bracket">[</span> Global Marketplace · Business Strategy &amp; Expansion <span class="bracket">]</span></div>
         <h1>I turn global market<br>intelligence into <span class="accent-text">launch-ready</span><br>brand expansion.</h1>
-        <p class="hero-desc">Business Analyst – Global Marketplace at <a class="inline-link" href="https://beautyology.com/" target="_blank" rel="noopener">Beautyology</a>, leading multi-country Amazon expansion for skincare brands <a class="inline-link" href="https://auraviaofficial.com/" target="_blank" rel="noopener">Auravia</a> and <a class="inline-link" href="https://dermexen.com/" target="_blank" rel="noopener">Dermexen</a> across the US, Canada, UK, Germany, and Italy — uniting market analytics, US entity formation, and FDA/MoCRA compliance.</p>
+        <p class="hero-desc">Business Analyst – Global Marketplace at <a class="inline-link" href="https://beautyology.com/" target="_blank" rel="noopener">Beautyology</a>, leading multi-country Amazon expansion for skincare brands <a class="inline-link" href="https://auraviaofficial.com/" target="_blank" rel="noopener">Auravia</a> and <a class="inline-link" href="https://beautyology.com/" target="_blank" rel="noopener">Dermexen</a> across the US, Canada, UK, Germany, and Italy — uniting market analytics, US entity formation, and FDA/MoCRA compliance.</p>
         <div class="hero-cta-group">
           <a href="#projects" class="btn-primary">View my work</a>
           <a href="#framework" class="btn-secondary">Explore frameworks</a>
@@ -796,9 +845,9 @@
             <span class="sub-note">Research · Legal · Ops</span>
           </div>
           <div class="hero-stat">
-            <div class="num"><span class="counter" data-target="6">0</span></div>
+            <div class="num"><span class="counter" data-target="7">0</span></div>
             <div class="label">Projects delivered</div>
-            <span class="sub-note">Live dashboards &amp; ML tools</span>
+            <span class="sub-note">AI Agent · Dashboards · ML</span>
           </div>
         </div>
       </div>
@@ -811,7 +860,7 @@
         <div class="dash-brand-bar">
           <a class="brand-pill" href="https://beautyology.com/" target="_blank" rel="noopener">Beautyology ↗</a>
           <a class="brand-pill" href="https://auraviaofficial.com/" target="_blank" rel="noopener">Auravia ↗</a>
-          <a class="brand-pill" href="https://dermexen.com/" target="_blank" rel="noopener">Dermexen ↗</a>
+          <a class="brand-pill" href="https://beautyology.com/" target="_blank" rel="noopener">Dermexen ↗</a>
         </div>
         <div id="scoutRows"></div>
         <div class="dash-footer">
@@ -828,19 +877,34 @@
     <h2 class="section-title reveal">Grounded in the data, built for global scale.</h2>
     <div class="about-grid">
       <div class="about-text reveal">
-        <p>I am a <strong>Business Analyst – Global Marketplace</strong> specializing in international Amazon expansion, regulatory readiness, and data-driven brand commercialization. At <a class="inline-link" href="https://beautyology.com/" target="_blank" rel="noopener">Beautyology</a>, I lead multi-country Amazon marketplace launches for two skincare brands — <a class="inline-link" href="https://auraviaofficial.com/" target="_blank" rel="noopener">Auravia</a> and <a class="inline-link" href="https://dermexen.com/" target="_blank" rel="noopener">Dermexen</a> — across the United States, Canada, the UK, Germany, and Italy.</p>
+        <p>I am a <strong>Business Analyst – Global Marketplace</strong> specializing in international Amazon expansion, regulatory readiness, and data-driven brand commercialization. At <a class="inline-link" href="https://beautyology.com/" target="_blank" rel="noopener">Beautyology</a>, I lead multi-country Amazon marketplace launches for two skincare brands — <a class="inline-link" href="https://auraviaofficial.com/" target="_blank" rel="noopener">Auravia</a> and <a class="inline-link" href="https://beautyology.com/" target="_blank" rel="noopener">Dermexen</a> — across the United States, Canada, the UK, Germany, and Italy.</p>
         <p>My work bridges commercial strategy and operational execution: from 9-niche market opportunity modeling and competitor benchmarking to owning US business formation (LLC, registered agent, EIN, Form W-9/W-8BEN, international banking), coordinating multi-jurisdiction trademark filings with IP attorneys, securing product liability insurance, and leading FDA/MoCRA and Amazon TIC testing compliance.</p>
-        <p>Previously an Amazon FBA Expert at <strong>DigiCare IT Ltd.</strong> and Executive Assistant to the CEO at <strong>Mainul Extension</strong>, I pair a BSc in Computer Science and an MSc in Applied Statistics &amp; Data Science with Python, SQL, R, Power BI, Excel, and Google Apps Script to automate tracking and deliver executive-ready decision logs.</p>
+        <p>Previously an Amazon FBA Expert at <strong>DigiCare IT Ltd.</strong>, Executive Assistant to the CEO at <strong>Mainul Extension</strong>, and Account Manager at <strong>Area71 Venture Limited</strong>, I pair a BSc in Computer Science and an MSc in Applied Statistics &amp; Data Science with Python, SQL, R, Power BI, Excel, and Google Apps Script to automate tracking and deliver executive-ready decision logs.</p>
       </div>
       <div class="fact-list reveal">
         <div class="fact-row"><span class="k">ROLE</span><span class="v">Business Analyst – Global Marketplace</span></div>
         <div class="fact-row"><span class="k">COMPANY</span><span class="v"><a class="inline-link" href="https://beautyology.com/" target="_blank" rel="noopener">Beautyology</a></span></div>
-        <div class="fact-row"><span class="k">ACTIVE BRANDS</span><span class="v"><a class="inline-link" href="https://auraviaofficial.com/" target="_blank" rel="noopener">Auravia</a> &amp; <a class="inline-link" href="https://dermexen.com/" target="_blank" rel="noopener">Dermexen</a> (18+ total managed)</span></div>
+        <div class="fact-row"><span class="k">ACTIVE BRANDS</span><span class="v"><a class="inline-link" href="https://auraviaofficial.com/" target="_blank" rel="noopener">Auravia</a> &amp; <a class="inline-link" href="https://beautyology.com/" target="_blank" rel="noopener">Dermexen</a> (18+ total managed)</span></div>
         <div class="fact-row"><span class="k">MARKETS</span><span class="v">US · Canada · UK · Germany · Italy</span></div>
         <div class="fact-row"><span class="k">LOCATION</span><span class="v">Dhaka, Bangladesh</span></div>
         <div class="fact-row"><span class="k">EDUCATION</span><span class="v">MSc Applied Statistics &amp; Data Science · BSc CSE</span></div>
         <div class="fact-row"><span class="k">CORE FOCUS</span><span class="v">Global Expansion, US Business Setup, FDA/MoCRA &amp; Analytics</span></div>
         <div class="fact-row"><span class="k">LANGUAGES</span><span class="v">English, Bangla — fluent</span></div>
+      </div>
+    </div>
+
+    <div class="about-more reveal" id="aboutMore">
+      <button class="about-more-btn" id="aboutMoreBtn" type="button" aria-expanded="false" aria-controls="aboutMoreBody">
+        <span>Want to know more about me?</span>
+        <span class="hint">Personal story &amp; journey <span class="chev">▸</span></span>
+      </button>
+      <div class="about-more-body" id="aboutMoreBody">
+        <div class="about-more-inner">
+          <p>Hi, I'm <strong>Shaid Mahmud</strong>, though most people call me <strong>SaaD</strong>. I was born on 25 March 1999 in Burigoalini, Shyamnagar, Satkhira. My father worked at the Bangladesh Forest Department, and my mother is a housewife. I grew up with two sisters in a close family.</p>
+          <p>My schooling took me through several places — I studied at Burigoalini Forest Secondary School, Khulna Bidyut Kendra Secondary School, and Satkhira Police Line Secondary School, before completing my SSC at Satkhira Govt High School and my HSC at Satkhira Day-Night College. After completing my HSC, I moved to Dhaka, where I earned a <strong>BSc in Computer Science and Engineering</strong> and an <strong>MSc in Applied Statistics and Data Science</strong>. That mix of technical and analytical training shapes how I work: I like turning data into decisions.</p>
+          <p>Professionally, I began in marketing and campaign projects at <strong>FoodPanda</strong> and <strong>LaughsGas</strong>. I then worked as a Junior Territory Executive at <strong>Uber</strong>, moved into data as an Executive in Data Validation &amp; Visualization at <strong>Sohoz Seba</strong>, and became a Customer Acquisition Specialist at <strong>Hishabee Technology Limited</strong>. After that, I moved into e-commerce as an Amazon FBA Specialist and Account Manager at <strong>Area71 Venture Limited</strong>, where I led teams for product research, supplier research, content, graphics, and PPC. I then worked closely with the CEO of <strong>Mainul Extension</strong> as an Executive Assistant to the CEO (Business Strategy &amp; Product Development) and also served as an Amazon FBA Expert at <strong>DigiCare IT Ltd.</strong> before joining <strong>Beautyology</strong>.</p>
+          <p>Outside of work, I'm an introvert who loves solving complex problems and building small automation solutions for busy or repetitive tasks. I also love movies, web series, and anime, and I'm always eager to learn more about mythology and cinematic universes.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1148,30 +1212,32 @@
     <!-- 2 New Live Dashboards -->
     <div class="dash-featured-grid">
       <div class="dashboard-slot dashboard-slot--live reveal">
-        <div class="live-preview-banner">
-          <div class="live-mini-grid">
-            <div class="live-mini-stat">
-              <div class="val">120</div>
-              <div class="lbl">Tasks (39 days)</div>
-            </div>
-            <div class="live-mini-stat">
-              <div class="val">17</div>
-              <div class="lbl">Seller Accounts</div>
-            </div>
-            <div class="live-mini-stat">
-              <div class="val">2.2→5.5</div>
-              <div class="lbl">Tasks/Day Growth</div>
-            </div>
+        <div class="dash-gallery">
+          <div class="dash-gallery-item">
+            <img src="images/digicare-overview.png" alt="DigiCare Work Dashboard Overview showing 174 tasks completed, 53 working days, task distribution and attendance" loading="lazy">
+            <span class="dash-gallery-cap">Overview</span>
+          </div>
+          <div class="dash-gallery-item">
+            <img src="images/digicare-trend.png" alt="DigiCare Work Dashboard Weekly Productivity Trend from W38 to W48" loading="lazy">
+            <span class="dash-gallery-cap">Weekly Trend</span>
+          </div>
+          <div class="dash-gallery-item">
+            <img src="images/digicare-products.png" alt="DigiCare Work Dashboard Products Pipeline showing 89 researched, 25 validated and 17 listed products" loading="lazy">
+            <span class="dash-gallery-cap">Products</span>
+          </div>
+          <div class="dash-gallery-item">
+            <img src="images/digicare-ppc.png" alt="DigiCare Work Dashboard PPC and Sales Milestones showing 8 active campaigns and sales milestones" loading="lazy">
+            <span class="dash-gallery-cap">PPC &amp; Sales</span>
           </div>
         </div>
         <div class="dashboard-info">
           <div class="dashboard-top-row">
             <span class="dashboard-badge dashboard-badge--live">OVERVIEW · APPS SCRIPT</span>
-            <span class="dashboard-date-pill">W38 — W45 · 39 Working Days</span>
+            <span class="dashboard-date-pill">Click any image to zoom 🔍</span>
           </div>
           <h4>DigiCare-IT Live Work &amp; Operations Dashboard</h4>
-          <p>Live task telemetry dashboard tracking 120 completed tasks (3.1/day average), 17 Amazon seller accounts managed, 84 products researched (private label &amp; brand), and 33 account management &amp; appeals tasks — scaling weekly output from 2.2 tasks/day in W38 to 5.5 tasks/day in W45.</p>
-          <span class="dashboard-date-pill" style="margin-top:14px;display:inline-block;">Overview summary shown (internal tabs restricted for client confidentiality)</span>
+          <p>Live task telemetry dashboard tracking 120+ tasks across 39 working days (expanding to 174 tasks over 53 days), 17 Amazon seller accounts managed, 84+ products researched (private label &amp; brand), and 33+ account management &amp; appeals tasks — scaling weekly output from 2.2 tasks/day in W38 to 5.5 tasks/day in W45.</p>
+          <span class="dashboard-date-pill" style="margin-top:12px;display:inline-block;">Screenshots shown — live internal tabs kept private for client confidentiality</span>
         </div>
       </div>
 
@@ -1661,8 +1727,22 @@
   <section id="projects">
     <div class="eyebrow">07 · Projects</div>
     <h2 class="section-title reveal">Tools &amp; intelligence systems I built.</h2>
-    <p class="section-sub reveal">Six projects combining live web telemetry, multi-niche market intelligence, machine learning, and workflow automation.</p>
+    <p class="section-sub reveal">Seven projects combining custom AI agents, live web telemetry, multi-niche market intelligence, machine learning, and workflow automation.</p>
     <div class="proj-grid">
+
+      <div class="proj-card proj-card--highlight proj-card--wide reveal">
+        <div class="proj-top">
+          <span class="proj-tag proj-tag--new">CUSTOM AI AGENT · BEAUTYOLOGY OPS</span>
+          <span class="dashboard-date-pill">Auravia &amp; Dermexen Knowledge Base</span>
+        </div>
+        <h3>Beautyology Product Intelligence AI Agent</h3>
+        <p>Built a dedicated AI agent indexed with Beautyology's complete product catalog, formulation details, SKU specifications, and brand intelligence for Auravia and Dermexen — acting as a daily co-pilot for rapid product lookup, compliance verification, supplier coordination, and executive reporting.</p>
+        <div class="proj-metrics">
+          <span class="proj-metric-pill">Full Product Knowledge Base</span>
+          <span class="proj-metric-pill">Daily Workflow Assistant</span>
+          <span class="proj-metric-pill">Instant SKU &amp; Compliance Lookup</span>
+        </div>
+      </div>
 
       <div class="proj-card proj-card--highlight reveal">
         <div class="proj-top">
@@ -1738,12 +1818,20 @@
     <div class="skills-grid">
       <div class="skill-card reveal">
         <div class="skill-row">
-          <div class="skill-label"><span>Global Marketplace Expansion &amp; Strategy</span><span class="lvl">EXPERT</span></div>
+          <div class="skill-label"><span>Market Analysis &amp; Global Expansion Strategy</span><span class="lvl">EXPERT</span></div>
           <div class="skill-bar"><div class="skill-fill" data-level="95"></div></div>
         </div>
         <div class="skill-row">
-          <div class="skill-label"><span>Amazon Product, Niche &amp; Competitor Research</span><span class="lvl">EXPERT</span></div>
+          <div class="skill-label"><span>Product Analysis &amp; Development</span><span class="lvl">EXPERT</span></div>
           <div class="skill-bar"><div class="skill-fill" data-level="95"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>Predictive Analytics &amp; Statistical Modeling</span><span class="lvl">EXPERT</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>Creating AI Agents &amp; Workflow Automation</span><span class="lvl">ADVANCED</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-level="88"></div></div>
         </div>
         <div class="skill-row">
           <div class="skill-label"><span>US Entity Setup, Tax &amp; Legal Coordination</span><span class="lvl">EXPERT</span></div>
@@ -1754,18 +1842,18 @@
           <div class="skill-bar"><div class="skill-fill" data-level="88"></div></div>
         </div>
         <div class="skill-row">
-          <div class="skill-label"><span>Power BI, Advanced Excel &amp; SQL</span><span class="lvl">EXPERT</span></div>
+          <div class="skill-label"><span>Power BI, Advanced Excel, Python, R &amp; SQL</span><span class="lvl">EXPERT</span></div>
           <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-label"><span>Python, R &amp; Statistical Modeling</span><span class="lvl">ADVANCED</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-level="82"></div></div>
         </div>
       </div>
 
       <div class="reveal">
-        <div class="eyebrow" style="margin-bottom:14px;">Global Expansion &amp; Compliance</div>
+        <div class="eyebrow" style="margin-bottom:14px;">Global Expansion &amp; Strategy</div>
         <div class="tool-cloud" style="margin-bottom:28px;">
+          <span class="tool-chip tool-chip--strategy">Market Analysis</span>
+          <span class="tool-chip tool-chip--strategy">Product Analysis &amp; Development</span>
+          <span class="tool-chip tool-chip--strategy">Predictive Analytics</span>
+          <span class="tool-chip tool-chip--strategy">Creating AI Agent</span>
           <span class="tool-chip tool-chip--strategy">US LLC &amp; EIN Formation</span>
           <span class="tool-chip tool-chip--strategy">Form W-9 / W-8BEN</span>
           <span class="tool-chip tool-chip--strategy">FDA / MoCRA Compliance</span>
@@ -2021,7 +2109,7 @@
   function closeFwLightbox(){
     fwLightbox.classList.remove('open');
   }
-  document.querySelectorAll('.fw-gallery img').forEach(img=>{
+  document.querySelectorAll('.fw-gallery img, .dash-gallery img, .dashboard-thumb--img img').forEach(img=>{
     img.addEventListener('click', (e)=>{
       e.stopPropagation();
       openFwLightbox(img.getAttribute('src'), img.getAttribute('alt'));
@@ -2034,6 +2122,16 @@
   document.addEventListener('keydown', (e)=>{
     if(e.key === 'Escape') closeFwLightbox();
   });
+
+  // About — "Want to know more about me?" toggle
+  const aboutMore = document.getElementById('aboutMore');
+  const aboutMoreBtn = document.getElementById('aboutMoreBtn');
+  if(aboutMore && aboutMoreBtn){
+    aboutMoreBtn.addEventListener('click', ()=>{
+      const isOpen = aboutMore.classList.toggle('open');
+      aboutMoreBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  }
 
   // Framework — click to expand cards
   document.querySelectorAll('.fw-card').forEach(card=>{
