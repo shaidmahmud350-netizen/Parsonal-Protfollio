@@ -472,6 +472,35 @@
   }
   .live-mini-stat .val{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--accent-bright);}
   .live-mini-stat .lbl{font-size:11px;color:var(--text-dim);margin-top:2px;}
+  .live-scope-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;position:relative;z-index:1;
+  }
+  @media (max-width:520px){.live-scope-grid{grid-template-columns:1fr;}}
+  .live-scope-box{
+    background:rgba(6,8,13,0.52);border:1px solid var(--border);border-radius:10px;padding:12px 13px;
+  }
+  .live-scope-title{
+    font-family:var(--mono);font-size:10px;letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--accent-2);margin-bottom:6px;font-weight:600;
+  }
+  .live-scope-box p{font-size:12px;color:var(--text-muted);line-height:1.45;margin:0;}
+  .live-tag-strip{
+    display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;position:relative;z-index:1;
+  }
+  .live-tag-chip{
+    font-family:var(--mono);font-size:10.5px;color:var(--text);
+    background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.22);
+    padding:3px 9px;border-radius:999px;
+  }
+  .dash-bullet-list{
+    list-style:none;padding:0;margin:12px 0 0 0;display:flex;flex-direction:column;gap:6px;
+  }
+  .dash-bullet-list li{
+    font-size:12.5px;color:var(--text-muted);padding-left:15px;position:relative;line-height:1.45;
+  }
+  .dash-bullet-list li::before{
+    content:'▸';position:absolute;left:0;color:var(--accent);font-size:11px;top:1px;
+  }
 
   .dashboard-info{padding:20px 22px;display:flex;flex-direction:column;flex:1;}
   .dashboard-top-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
@@ -713,14 +742,14 @@
   }
 
   /* SKILLS */
-  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 56px;}
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 48px;align-items:stretch;}
   @media (max-width:860px){.skills-grid{grid-template-columns:1fr;}}
   .skill-card{
     background:var(--bg-card);border:1px solid var(--border);border-radius:16px;
-    padding:28px;box-shadow:var(--shadow-card);
+    padding:26px 28px;box-shadow:var(--shadow-card);
+    display:flex;flex-direction:column;justify-content:space-between;gap:16px;
   }
-  .skill-row{margin-bottom:20px;}
-  .skill-row:last-child{margin-bottom:0;}
+  .skill-row{margin-bottom:0;}
   .skill-label{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:8px;gap:12px;}
   .skill-label .lvl{font-family:var(--mono);color:var(--accent);font-size:11px;flex-shrink:0;}
   .skill-bar{height:6px;background:var(--bg-card-2);border-radius:999px;overflow:hidden;}
@@ -1257,14 +1286,36 @@
               <div class="lbl">Unique Brands</div>
             </div>
           </div>
+          <div class="live-scope-grid">
+            <div class="live-scope-box">
+              <div class="live-scope-title">Marketplace Dimensions</div>
+              <p>Unit volume, monthly revenue, average price, search volume, top 5 brands, Amazon share &amp; Google Trends growth.</p>
+            </div>
+            <div class="live-scope-box">
+              <div class="live-scope-title">Workbook &amp; Ranking</div>
+              <p>284-entry brand workbook (181 unique brands), niche summary &amp; comparison tabs, and interactive opportunity ranking.</p>
+            </div>
+          </div>
+          <div class="live-tag-strip">
+            <span class="live-tag-chip">Units &amp; Revenue</span>
+            <span class="live-tag-chip">Search Demand</span>
+            <span class="live-tag-chip">Top 5 Brand Share</span>
+            <span class="live-tag-chip">Google Trends YoY</span>
+            <span class="live-tag-chip">Opportunity Scoring</span>
+          </div>
         </div>
         <div class="dashboard-info">
           <div class="dashboard-top-row">
             <span class="dashboard-badge dashboard-badge--live">LIVE WEB DASHBOARD · NETLIFY</span>
-            <span class="dashboard-date-pill">Data Collected: 15/12/26</span>
+            <span class="dashboard-date-pill">Last Data Collection: 15/12/26</span>
           </div>
           <h4>Beautyology US Market &amp; Niche Analysis Dashboard</h4>
-          <p>Analyzed all 9 Amazon US skincare niches covering unit volume, revenue, pricing, search volume, top 5 brands, Amazon share, and Google Trends growth — backed by a 284-entry brand workbook (181 unique brands), niche summary/comparison tabs, and a live opportunity ranking.</p>
+          <p>End-to-end Amazon US skincare intelligence suite built for Beautyology to benchmark category saturation and prioritize launch niches across all 9 target segments.</p>
+          <ul class="dash-bullet-list">
+            <li>Evaluated all 9 Amazon US niches across units, revenue, pricing, search volume, Amazon share, and Google Trends growth.</li>
+            <li>Structured a master workbook with 284 brand entries (181 unique brands), niche summary, and side-by-side comparison tabs.</li>
+            <li>Deployed a live interactive web dashboard featuring a ranked opportunity model to guide go/no-go market entry.</li>
+          </ul>
           <a class="dashboard-link-btn" href="https://markert-analysis-report-beautyology.netlify.app/" target="_blank" rel="noopener">Open Live Dashboard ↗</a>
         </div>
       </div>
@@ -1818,7 +1869,11 @@
     <div class="skills-grid">
       <div class="skill-card reveal">
         <div class="skill-row">
-          <div class="skill-label"><span>Market Analysis &amp; Global Expansion Strategy</span><span class="lvl">EXPERT</span></div>
+          <div class="skill-label"><span>Global Marketplace Expansion &amp; Strategy</span><span class="lvl">EXPERT</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-level="95"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>Market Analysis</span><span class="lvl">EXPERT</span></div>
           <div class="skill-bar"><div class="skill-fill" data-level="95"></div></div>
         </div>
         <div class="skill-row">
@@ -1826,11 +1881,11 @@
           <div class="skill-bar"><div class="skill-fill" data-level="95"></div></div>
         </div>
         <div class="skill-row">
-          <div class="skill-label"><span>Predictive Analytics &amp; Statistical Modeling</span><span class="lvl">EXPERT</span></div>
+          <div class="skill-label"><span>Predictive Analytics</span><span class="lvl">EXPERT</span></div>
           <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
         </div>
         <div class="skill-row">
-          <div class="skill-label"><span>Creating AI Agents &amp; Workflow Automation</span><span class="lvl">ADVANCED</span></div>
+          <div class="skill-label"><span>Creating AI Agents &amp; Automation</span><span class="lvl">ADVANCED</span></div>
           <div class="skill-bar"><div class="skill-fill" data-level="88"></div></div>
         </div>
         <div class="skill-row">
@@ -1842,8 +1897,12 @@
           <div class="skill-bar"><div class="skill-fill" data-level="88"></div></div>
         </div>
         <div class="skill-row">
-          <div class="skill-label"><span>Power BI, Advanced Excel, Python, R &amp; SQL</span><span class="lvl">EXPERT</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
+          <div class="skill-label"><span>Power BI &amp; Advanced Excel</span><span class="lvl">EXPERT</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-level="92"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>Python, R &amp; SQL</span><span class="lvl">ADVANCED</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-level="84"></div></div>
         </div>
       </div>
 
