@@ -88,11 +88,23 @@
   .logo{
     font-family:var(--mono);font-size:14px;font-weight:600;
     letter-spacing:0.04em;color:var(--text);
-    display:flex;align-items:center;gap:10px;white-space:nowrap;
+    display:flex;align-items:center;gap:11px;white-space:nowrap;
   }
+  .logo-avatar-wrap{
+    position:relative;width:36px;height:36px;flex-shrink:0;
+  }
+  .logo-avatar{
+    width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:center 18%;
+    border:1.5px solid var(--accent);display:block;
+    box-shadow:0 0 0 2px rgba(56,189,248,0.18);
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .logo:hover .logo-avatar{transform:scale(1.06);border-color:var(--accent-2);}
   .logo .dot{
-    width:8px;height:8px;border-radius:50%;background:var(--accent-2);
-    box-shadow:0 0 12px var(--accent-2);animation:pulse 2.4s ease-in-out infinite;
+    position:absolute;right:-1px;bottom:-1px;
+    width:9px;height:9px;border-radius:50%;background:var(--accent-2);
+    border:2px solid var(--bg);
+    box-shadow:0 0 8px var(--accent-2);animation:pulse 2.4s ease-in-out infinite;
   }
   @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.45;transform:scale(0.88);}}
   .nav-links{
@@ -723,7 +735,13 @@
 
 <header>
   <nav>
-    <div class="logo"><span class="dot"></span> SHAID MAHMUD</div>
+    <a href="#top" class="logo" aria-label="Shaid Mahmud Home">
+      <span class="logo-avatar-wrap">
+        <img class="logo-avatar" src="images/profile.jpg" alt="Shaid Mahmud">
+        <span class="dot"></span>
+      </span>
+      <span>SHAID MAHMUD</span>
+    </a>
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
