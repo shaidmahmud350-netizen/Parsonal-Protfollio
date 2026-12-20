@@ -562,6 +562,24 @@
   .fw-panel.active{display:block;}
   @keyframes fadePanel{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
 
+  .fw-banner{
+    background:linear-gradient(135deg, rgba(56,189,248,0.08), rgba(16,23,37,0.95));
+    border:1px solid var(--border-strong);border-radius:16px;
+    padding:22px 26px;margin-bottom:32px;
+    display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
+  }
+  .fw-banner h3{font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:4px;}
+  .fw-banner p{color:var(--text-muted);font-size:14px;max-width:680px;margin:0;}
+  .fw-banner-badge{
+    font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent-2);
+    background:var(--accent-2-soft);border:1px solid rgba(16,185,129,0.28);
+    padding:6px 12px;border-radius:999px;white-space:nowrap;
+  }
+  .fw-detail-label{
+    display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+    color:var(--accent-2);letter-spacing:0.05em;text-transform:uppercase;margin-right:6px;
+  }
+
   .fw-progress{margin-bottom:44px;}
   .fw-progress-track{height:3px;background:var(--bg-card-2);border-radius:3px;overflow:hidden;}
   .fw-progress-fill{
@@ -1362,14 +1380,14 @@
     </div>
   </section>
 
-  <!-- FRAMEWORK (2 CLICKABLE FRAMEWORKS) -->
+  <!-- FRAMEWORK (4 CLICKABLE FRAMEWORKS) -->
   <section id="framework">
     <div class="eyebrow">06 · Frameworks</div>
     <h2 class="section-title reveal">Strategic Execution Frameworks</h2>
-    <p class="section-sub reveal">Select a framework below to inspect the end-to-end methodology — from data-driven Amazon product selection to global entity formation, legal readiness, and cross-border launch setup.</p>
+    <p class="section-sub reveal">Select any of the four frameworks below to inspect the end-to-end methodology — from Amazon product selection and global business setup to building custom AI/automation tools and statistical decision modeling.</p>
 
     <div class="fw-switcher reveal" role="tablist" aria-label="Execution Frameworks">
-      <button class="fw-tab-btn" id="tabBtnResearch" role="tab" aria-selected="true" aria-controls="panelResearch" type="button">
+      <button class="fw-tab-btn" id="tabBtnResearch" data-panel="panelResearch" role="tab" aria-selected="true" aria-controls="panelResearch" type="button">
         <div class="fw-tab-icon">📊</div>
         <div>
           <div class="fw-tab-kicker">FRAMEWORK 01 · 10 STEPS</div>
@@ -1378,12 +1396,30 @@
         </div>
       </button>
 
-      <button class="fw-tab-btn" id="tabBtnSetup" role="tab" aria-selected="false" aria-controls="panelSetup" type="button">
+      <button class="fw-tab-btn" id="tabBtnSetup" data-panel="panelSetup" role="tab" aria-selected="false" aria-controls="panelSetup" type="button">
         <div class="fw-tab-icon">🌐</div>
         <div>
           <div class="fw-tab-kicker">FRAMEWORK 02 · 7 PILLARS</div>
           <div class="fw-tab-title">Global Business Setup &amp; Expansion</div>
           <div class="fw-tab-desc">US LLC formation, EIN &amp; W-9/W-8BEN tax setup, registered agent &amp; SWIFT routing, trademarks, insurance, and compliance.</div>
+        </div>
+      </button>
+
+      <button class="fw-tab-btn" id="tabBtnBuild" data-panel="panelBuild" role="tab" aria-selected="false" aria-controls="panelBuild" type="button">
+        <div class="fw-tab-icon">🛠️</div>
+        <div>
+          <div class="fw-tab-kicker">FRAMEWORK 03 · 8 STEPS</div>
+          <div class="fw-tab-title">Idea-to-Tool Build Framework</div>
+          <div class="fw-tab-desc">From repetitive work to a deployed solution: AI agents, live dashboards, and automation tools built step by step.</div>
+        </div>
+      </button>
+
+      <button class="fw-tab-btn" id="tabBtnAnalytics" data-panel="panelAnalytics" role="tab" aria-selected="false" aria-controls="panelAnalytics" type="button">
+        <div class="fw-tab-icon">🔬</div>
+        <div>
+          <div class="fw-tab-kicker">FRAMEWORK 04 · 9 STEPS</div>
+          <div class="fw-tab-title">Data-to-Decision Analytics Framework</div>
+          <div class="fw-tab-desc">From raw, messy data to statistical validation, predictive forecasts, and executive-ready recommendations.</div>
         </div>
       </button>
     </div>
@@ -1772,6 +1808,371 @@
 
       </div>
     </div>
+
+    <!-- PANEL 3: IDEA-TO-TOOL BUILD FRAMEWORK -->
+    <div class="fw-panel" id="panelBuild" role="tabpanel" aria-labelledby="tabBtnBuild">
+      <div class="fw-banner">
+        <div>
+          <h3>Idea-to-Tool Build Framework</h3>
+          <p>From repetitive work to a deployed solution: AI agents, live dashboards, and automation tools, built step by step.</p>
+        </div>
+        <span class="fw-banner-badge">8-STEP BUILD LIFECYCLE</span>
+      </div>
+
+      <div class="fw-progress" aria-hidden="true">
+        <div class="fw-progress-track"><div class="fw-progress-fill" data-progress-for="fwTimelineBuild"></div></div>
+      </div>
+
+      <div class="fw-timeline" id="fwTimelineBuild">
+
+        <div class="fw-item">
+          <div class="fw-node">01</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">🔎</div>
+              <div>
+                <div class="fw-step-label">STEP 01</div>
+                <h3>Problem &amp; Workflow Discovery</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Map the manual or repetitive task: who does it, how often, how long it takes, and where errors happen. Write a crisp one-line problem statement.</p>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Time-per-task baseline and pain points, such as manual daily reporting bottlenecks or repetitive SKU/product lookups.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">02</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">🎯</div>
+              <div>
+                <div class="fw-step-label">STEP 02</div>
+                <h3>Define Users, Outputs &amp; Success Metrics</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Decide who will use the tool, what decision or action it should support, and how success is measured (hours saved, error rate, response time).</p>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> A focused "user, input, output, KPI" specification table aligning tool behavior with real team decisions.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">03</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">🗂️</div>
+              <div>
+                <div class="fw-step-label">STEP 03</div>
+                <h3>Data Sources &amp; Access Mapping</h3>
+              </div>
+            </div>
+            <p class="fw-desc">List where the data lives (Excel, Google Sheets, Seller Central exports, Keepa/Helium 10, PDFs, product catalogs) and how it will be pulled in.</p>
+            <div class="fw-tools">
+              <span class="intern-skill">Google Sheets</span>
+              <span class="intern-skill">Seller Central</span>
+              <span class="intern-skill">Keepa / Helium 10</span>
+            </div>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Complete source inventory, refresh frequency schedule, and access/permission verification.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">04</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">🧹</div>
+              <div>
+                <div class="fw-step-label">STEP 04</div>
+                <h3>Data Cleaning &amp; Structuring</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Validate, clean, and standardize the data into a reliable structure (a master sheet or structured database) before building anything on top of it.</p>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Validation rules, consistent naming standards, and a single source of truth schema.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">05</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">🧭</div>
+              <div>
+                <div class="fw-step-label">STEP 05</div>
+                <h3>Solution Design &amp; Tool Selection</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Choose the lightest tool that solves the problem: Apps Script, Python, n8n, Power BI, a Netlify web dashboard, or an AI agent. Sketch the flow or wireframe.</p>
+            <div class="fw-tools">
+              <span class="intern-skill">Apps Script</span>
+              <span class="intern-skill">Python</span>
+              <span class="intern-skill">n8n</span>
+              <span class="intern-skill">Netlify</span>
+            </div>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Decision rule comparing automation vs. dashboard vs. AI agent, backed by an end-to-end architecture flow.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">06</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">⚙️</div>
+              <div>
+                <div class="fw-step-label">STEP 06</div>
+                <h3>Build &amp; Integrate</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Build the working version: automations, formulas and scripts, interactive dashboard pages, or an AI agent with its knowledge base, prompts, and rules.</p>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Production stack — e.g. Apps Script + Sheets tracker, n8n workflow, Power BI model, or a catalog-indexed AI agent.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">07</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">🛡️</div>
+              <div>
+                <div class="fw-step-label">STEP 07</div>
+                <h3>Test, Validate &amp; Guardrails</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Test with real data, compare outputs against the manual method, and add guardrails: error handling, alerts, and human-review checkpoints for AI answers.</p>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Accuracy verification against the manual baseline, edge-case checks, and explicit fallback rules.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">08</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">🚀</div>
+              <div>
+                <div class="fw-step-label">STEP 08</div>
+                <h3>Deploy, Document &amp; Improve</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Publish the tool (Netlify or a shared workspace link), write a concise usage guide, train the team, and review usage metrics to iterate.</p>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Before/after productivity results, a living version log, and a structured team feedback loop.</p></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="fw-tech">
+        <div class="eyebrow">Build Stack &amp; Platforms</div>
+        <div class="tool-cloud">
+          <span class="tool-chip">Google Apps Script</span>
+          <span class="tool-chip">Custom AI Agents</span>
+          <span class="tool-chip">n8n Workflows</span>
+          <span class="tool-chip">Python</span>
+          <span class="tool-chip">Power BI</span>
+          <span class="tool-chip">Netlify Web Apps</span>
+          <span class="tool-chip">Google Sheets</span>
+          <span class="tool-chip">Prompt Engineering &amp; Guardrails</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 4: DATA-TO-DECISION ANALYTICS FRAMEWORK -->
+    <div class="fw-panel" id="panelAnalytics" role="tabpanel" aria-labelledby="tabBtnAnalytics">
+      <div class="fw-banner">
+        <div>
+          <h3>Data-to-Decision Analytics Framework</h3>
+          <p>From raw, messy data to validated insight, forecasts and executive-ready recommendations.</p>
+        </div>
+        <span class="fw-banner-badge">9-STEP STATISTICAL PIPELINE</span>
+      </div>
+
+      <div class="fw-progress" aria-hidden="true">
+        <div class="fw-progress-track"><div class="fw-progress-fill" data-progress-for="fwTimelineAnalytics"></div></div>
+      </div>
+
+      <div class="fw-timeline" id="fwTimelineAnalytics">
+
+        <div class="fw-item">
+          <div class="fw-node">01</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">❓</div>
+              <div>
+                <div class="fw-step-label">STEP 01</div>
+                <h3>Business Question &amp; Hypothesis</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Turn a vague request into a measurable question — for example, "Which niche has the most stable growth?" Define the decision it supports, KPIs, and hypotheses to test.</p>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> A one-line problem statement, primary success metric, and well-defined analytical scope.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">02</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">📥</div>
+              <div>
+                <div class="fw-step-label">STEP 02</div>
+                <h3>Data Collection &amp; Source Integration</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Gather data from exports, APIs, surveys, Keepa/Helium 10, Google Analytics, databases, or spreadsheets, and merge it into one unified working dataset.</p>
+            <div class="fw-tools">
+              <span class="intern-skill">SQL</span>
+              <span class="intern-skill">Python</span>
+              <span class="intern-skill">Power Query</span>
+            </div>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Source inventory, time range, sample size audit, and SQL/Python/Power Query integration pipeline.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">03</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">🧼</div>
+              <div>
+                <div class="fw-step-label">STEP 03</div>
+                <h3>Data Cleaning &amp; Preparation</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Handle missing values, duplicates, outliers, wrong formats, and inconsistent naming — documenting every transformation cleanly.</p>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Before/after data quality summary and a transparent cleaning log in Python, SQL, or Excel.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">04</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">📊</div>
+              <div>
+                <div class="fw-step-label">STEP 04</div>
+                <h3>Exploratory Data Analysis (EDA)</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Profile distributions, trends, seasonality, correlations, and customer/market segments to understand what the data actually says before modeling.</p>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Summary statistics, distribution charts, and correlation heatmaps highlighting key structural signals.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">05</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">📐</div>
+              <div>
+                <div class="fw-step-label">STEP 05</div>
+                <h3>Statistical Testing &amp; Validation</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Test hypotheses with the right method (t-test, ANOVA, chi-square, correlation, regression) and report significance and confidence, not just averages.</p>
+            <div class="fw-tools">
+              <span class="intern-skill">SPSS</span>
+              <span class="intern-skill">R</span>
+              <span class="intern-skill">Python</span>
+            </div>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Hypothesis test rationale, p-values, effect sizes, confidence intervals, and statistical assumptions verified.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">06</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">🧬</div>
+              <div>
+                <div class="fw-step-label">STEP 06</div>
+                <h3>Feature Engineering &amp; Model Selection</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Create meaningful variables (growth rates, rolling averages, seasonality flags) and choose candidate models that fit the problem: regression, classification, clustering, or time series.</p>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Engineered feature dictionary, candidate model comparison, and justification for the final selection.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">07</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">📈</div>
+              <div>
+                <div class="fw-step-label">STEP 07</div>
+                <h3>Predictive Modeling &amp; Forecasting</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Train and tune the selected model, then produce actionable forecasts such as category demand, unit sales, YoY growth, or churn.</p>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Train/test split setup, forecast chart with confidence intervals, and Python modeling pipeline.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">08</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">⚖️</div>
+              <div>
+                <div class="fw-step-label">STEP 08</div>
+                <h3>Model Evaluation &amp; Risk Check</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Measure accuracy (RMSE, MAE, R², MAPE, or precision/recall) and test on unseen data. State model limitations, uncertainty, and what could break the forecast.</p>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Validation metrics table, naive baseline comparison, key assumptions, and forecast risk boundaries.</p></div>
+          </div>
+        </div>
+
+        <div class="fw-item">
+          <div class="fw-node">09</div>
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-icon">✅</div>
+              <div>
+                <div class="fw-step-label">STEP 09</div>
+                <h3>Visualization, Insight &amp; Recommendation</h3>
+              </div>
+            </div>
+            <p class="fw-desc">Turn findings into a Power BI, Tableau, or Excel dashboard and an executive summary with a clear recommendation and prioritized next actions.</p>
+            <div class="fw-tools">
+              <span class="intern-skill">Power BI</span>
+              <span class="intern-skill">Tableau</span>
+              <span class="intern-skill">Excel</span>
+            </div>
+            <button class="fw-toggle" type="button"><span class="chev">▸</span> View deliverable</button>
+            <div class="fw-expand"><p><span class="fw-detail-label">Deliverable:</span> Interactive KPI dashboard, "so what" executive insights, and a final go/no-go or action plan.</p></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="fw-tech">
+        <div class="eyebrow">Statistical &amp; Modeling Stack</div>
+        <div class="tool-cloud">
+          <span class="tool-chip">Python (pandas / scikit-learn)</span>
+          <span class="tool-chip">R</span>
+          <span class="tool-chip">SPSS</span>
+          <span class="tool-chip">SQL</span>
+          <span class="tool-chip">Power BI</span>
+          <span class="tool-chip">Tableau</span>
+          <span class="tool-chip">Power Query &amp; Excel</span>
+          <span class="tool-chip">Hypothesis Testing</span>
+          <span class="tool-chip">Time Series Forecasting</span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- PROJECTS -->
@@ -2117,44 +2518,43 @@
   renderScout();
   setInterval(renderScout, 4000);
 
-  // Framework switcher (2 sections)
-  const tabResearch = document.getElementById('tabBtnResearch');
-  const tabSetup = document.getElementById('tabBtnSetup');
-  const panelResearch = document.getElementById('panelResearch');
-  const panelSetup = document.getElementById('panelSetup');
+  // Framework switcher (4 sections)
+  const fwTabBtns = document.querySelectorAll('.fw-tab-btn[data-panel]');
+  const fwPanels = document.querySelectorAll('.fw-panel');
 
-  function switchFramework(mode){
-    const isResearch = mode === 'research';
-    tabResearch.setAttribute('aria-selected', isResearch ? 'true' : 'false');
-    tabSetup.setAttribute('aria-selected', isResearch ? 'false' : 'true');
-    panelResearch.classList.toggle('active', isResearch);
-    panelSetup.classList.toggle('active', !isResearch);
-    if(isResearch && typeof updateFwProgress === 'function'){
-      setTimeout(updateFwProgress, 50);
-    }
-  }
-  tabResearch.addEventListener('click', ()=> switchFramework('research'));
-  tabSetup.addEventListener('click', ()=> switchFramework('setup'));
-
-  // Framework — scroll progress line
-  const fwTimelineEl = document.getElementById('fwTimeline');
-  const fwProgressFill = document.getElementById('fwProgressFill');
-  let updateFwProgress = null;
-  if(fwTimelineEl && fwProgressFill){
-    updateFwProgress = function(){
-      if(!panelResearch.classList.contains('active')) return;
-      const rect = fwTimelineEl.getBoundingClientRect();
+  function updateAllFwProgress(){
+    document.querySelectorAll('.fw-progress-fill').forEach(fill=>{
+      const targetId = fill.dataset.progressFor || 'fwTimeline';
+      const timeline = document.getElementById(targetId);
+      const panel = fill.closest('.fw-panel');
+      if(!timeline || !panel || !panel.classList.contains('active')) return;
+      const rect = timeline.getBoundingClientRect();
       const vh = window.innerHeight;
       const total = rect.height + vh * 0.5;
       const scrolled = (vh * 0.8) - rect.top;
       let pct = (scrolled / total) * 100;
       pct = Math.max(0, Math.min(100, pct));
-      fwProgressFill.style.width = pct + '%';
-    };
-    window.addEventListener('scroll', updateFwProgress, {passive:true});
-    window.addEventListener('resize', updateFwProgress);
-    updateFwProgress();
+      fill.style.width = pct + '%';
+    });
   }
+
+  function switchFramework(panelId){
+    fwTabBtns.forEach(btn=>{
+      btn.setAttribute('aria-selected', btn.dataset.panel === panelId ? 'true' : 'false');
+    });
+    fwPanels.forEach(panel=>{
+      panel.classList.toggle('active', panel.id === panelId);
+    });
+    setTimeout(updateAllFwProgress, 50);
+  }
+
+  fwTabBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=> switchFramework(btn.dataset.panel));
+  });
+
+  window.addEventListener('scroll', updateAllFwProgress, {passive:true});
+  window.addEventListener('resize', updateAllFwProgress);
+  updateAllFwProgress();
 
   // Framework — fullscreen image lightbox
   const fwLightbox = document.getElementById('fwLightbox');
