@@ -821,10 +821,301 @@
 
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease, transform .55s ease;}
   .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ================= THEME SWITCHER PALETTES ================= */
+  [data-theme="emerald"]{
+    --bg:#060B09;
+    --bg-elevated:#0B1310;
+    --bg-card:#0F1A16;
+    --bg-card-2:#14241E;
+    --border:rgba(110,231,183,0.14);
+    --border-strong:rgba(110,231,183,0.28);
+    --accent:#10B981;
+    --accent-bright:#6EE7B7;
+    --accent-soft:rgba(16,185,129,0.13);
+    --accent-2:#F59E0B;
+    --accent-2-soft:rgba(245,158,11,0.13);
+    --accent-3:#14B8A6;
+    --accent-3-soft:rgba(20,184,166,0.13);
+  }
+  [data-theme="daylight"]{
+    --bg:#F4F7FB;
+    --bg-elevated:#FFFFFF;
+    --bg-card:#FFFFFF;
+    --bg-card-2:#EEF3F9;
+    --border:rgba(15,23,42,0.10);
+    --border-strong:rgba(15,23,42,0.20);
+    --accent:#0284C7;
+    --accent-bright:#0369A1;
+    --accent-soft:rgba(2,132,199,0.10);
+    --accent-2:#059669;
+    --accent-2-soft:rgba(5,150,105,0.10);
+    --accent-3:#4F46E5;
+    --accent-3-soft:rgba(79,70,229,0.10);
+    --text:#0F172A;
+    --text-muted:#475569;
+    --text-dim:#64748B;
+    --shadow-card:0 10px 30px -12px rgba(15,23,42,0.10), 0 2px 6px -2px rgba(15,23,42,0.04);
+  }
+  [data-theme="daylight"] header{background:rgba(255,255,255,0.82);}
+  [data-theme="daylight"] .nav-links{background:rgba(241,245,249,0.9);}
+  [data-theme="daylight"] .dash-card,
+  [data-theme="daylight"] .tl-item.current,
+  [data-theme="daylight"] .contact-panel{
+    background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);
+  }
+  [data-theme="daylight"] .live-preview-banner{
+    background:linear-gradient(135deg,#F1F5F9 0%,#E2E8F0 100%);
+  }
+  [data-theme="daylight"] .live-mini-stat,
+  [data-theme="daylight"] .live-scope-box{background:rgba(255,255,255,0.88);}
+  [data-theme="daylight"] .hero-stat{background:rgba(255,255,255,0.9);}
+  [data-theme="daylight"] .btn-primary{color:#FFFFFF;}
+  [data-theme="daylight"] .nav-links a.active{color:#FFFFFF;}
+  [data-theme="daylight"] .grid-bg{
+    background-image:
+      linear-gradient(rgba(15,23,42,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15,23,42,0.05) 1px, transparent 1px);
+  }
+  [data-theme="daylight"] .dash-gallery-cap{background:rgba(15,23,42,0.78);color:#F8FAFC;}
+  [data-theme="daylight"] .proj-metric-pill,
+  [data-theme="daylight"] .brand-pill,
+  [data-theme="daylight"] .tl-date{background:rgba(15,23,42,0.03);}
+  [data-theme="daylight"] .fw-tab-btn[aria-selected="true"]{
+    background:linear-gradient(135deg, rgba(2,132,199,0.08), #FFFFFF 65%);
+  }
+  [data-theme="daylight"] .fw-banner{
+    background:linear-gradient(135deg, rgba(2,132,199,0.07), #FFFFFF);
+  }
+
+  body, header, .dash-card, .hero-stat, .fact-list, .tl-item, .intern-card,
+  .edu-card, .dashboard-slot, .fw-tab-btn, .fw-card, .setup-card,
+  .proj-card, .skill-card, .cert-item, .contact-panel{
+    transition:background-color .28s ease, border-color .28s ease, color .28s ease, box-shadow .28s ease, transform .25s ease;
+  }
+
+  /* Ambient interactive canvas */
+  #bgCanvas{
+    position:fixed;inset:0;width:100%;height:100%;z-index:-1;
+    pointer-events:none;opacity:0.75;
+  }
+  [data-theme="daylight"] #bgCanvas{opacity:0.42;}
+
+  /* Reading scroll progress bar */
+  .scroll-progress{
+    position:absolute;left:0;right:0;bottom:0;height:2.5px;background:transparent;pointer-events:none;
+  }
+  .scroll-progress-bar{
+    height:100%;width:0%;
+    background:linear-gradient(90deg,var(--accent-3),var(--accent),var(--accent-2));
+    transition:width .08s linear;
+  }
+
+  /* Nav controls (Theme Switcher + Cmd+K) */
+  .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+  .theme-switch{
+    display:inline-flex;align-items:center;gap:2px;
+    background:var(--bg-card);border:1px solid var(--border);
+    padding:3px;border-radius:999px;
+  }
+  .theme-btn{
+    width:26px;height:26px;border-radius:50%;border:none;background:transparent;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    font-size:12px;color:var(--text-dim);transition:all .2s ease;
+  }
+  .theme-btn:hover{color:var(--text);background:rgba(148,163,184,0.12);}
+  .theme-btn.active{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px rgba(56,189,248,0.35);}
+  .cmd-trigger{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--mono);font-size:11.5px;color:var(--text-muted);
+    background:var(--bg-card);border:1px solid var(--border);
+    padding:6px 10px;border-radius:999px;cursor:pointer;transition:all .2s;
+  }
+  .cmd-trigger:hover{border-color:var(--accent);color:var(--accent);}
+  .cmd-kbd{
+    font-size:10px;padding:1px 5px;border-radius:4px;
+    background:rgba(148,163,184,0.14);color:var(--text-dim);
+  }
+  @media (max-width:1120px){
+    .nav-links{gap:2px;}
+    .nav-links a{padding:5px 9px;font-size:12.5px;}
+  }
+  @media (max-width:1020px){
+    .nav-actions .cmd-trigger{display:none;}
+  }
+  .mobile-theme-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 28px;border-top:1px solid var(--border);
+    font-family:var(--mono);font-size:11.5px;color:var(--text-dim);
+  }
+
+  /* Hero rotating status ticker */
+  .hero-focus-pill{
+    display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;
+    font-family:var(--mono);font-size:12px;color:var(--text-muted);
+    background:var(--bg-card);border:1px solid var(--border);
+    padding:5px 12px;border-radius:999px;
+  }
+  .hero-focus-pill .dot-live{
+    width:7px;height:7px;border-radius:50%;background:var(--accent-2);
+    box-shadow:0 0 8px var(--accent-2);animation:pulse 2s infinite;
+  }
+  .hero-focus-text{color:var(--text);font-weight:600;transition:opacity .25s ease, transform .25s ease;}
+  .hero-focus-text.swap{opacity:0;transform:translateY(-4px);}
+
+  /* Cursor spotlight effect on interactive cards */
+  .spotlight{
+    position:relative;isolation:isolate;
+  }
+  .spotlight::after{
+    content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+    opacity:0;transition:opacity .3s ease;
+    background:radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56,189,248,0.12), transparent 62%);
+  }
+  [data-theme="emerald"] .spotlight::after{
+    background:radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(16,185,129,0.14), transparent 62%);
+  }
+  [data-theme="daylight"] .spotlight::after{
+    background:radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(2,132,199,0.08), transparent 62%);
+  }
+  .spotlight:hover::after{opacity:1;}
+
+  /* Interactive 5-Market Command Strip */
+  .market-strip{
+    margin-top:44px;background:var(--bg-card);border:1px solid var(--border);
+    border-radius:18px;padding:20px 24px;box-shadow:var(--shadow-card);
+  }
+  .market-strip-head{
+    display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  .market-strip-title{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;display:flex;align-items:center;gap:8px;
+  }
+  .market-pills{display:flex;gap:8px;flex-wrap:wrap;}
+  .market-pill{
+    cursor:pointer;font-family:var(--mono);font-size:12px;font-weight:600;
+    padding:7px 14px;border-radius:999px;border:1px solid var(--border);
+    background:rgba(148,163,184,0.04);color:var(--text-muted);
+    display:inline-flex;align-items:center;gap:7px;transition:all .2s ease;
+  }
+  .market-pill:hover{border-color:var(--border-strong);color:var(--text);}
+  .market-pill.active{
+    background:var(--accent);color:var(--bg);border-color:var(--accent);
+    box-shadow:0 6px 18px -6px rgba(56,189,248,0.5);
+  }
+  [data-theme="daylight"] .market-pill.active{color:#FFFFFF;}
+  .market-detail{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:14px;
+    padding-top:16px;border-top:1px dashed var(--border);
+    animation:fadePanel .28s ease;
+  }
+  @media (max-width:860px){.market-detail{grid-template-columns:1fr 1fr;}}
+  @media (max-width:520px){.market-detail{grid-template-columns:1fr;}}
+  .market-cell{
+    background:rgba(148,163,184,0.04);border:1px solid var(--border);border-radius:12px;
+    padding:12px 14px;
+  }
+  .market-cell .k{
+    font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--text-dim);margin-bottom:4px;
+  }
+  .market-cell .v{font-size:13.5px;color:var(--text);font-weight:600;line-height:1.35;}
+  .market-cell .sub{font-size:11.5px;color:var(--text-muted);margin-top:3px;}
+
+  /* Filter Bars (Experience & Projects) */
+  .filter-bar{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    margin-bottom:28px;
+  }
+  .filter-chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .filter-chip{
+    cursor:pointer;font-family:var(--mono);font-size:12px;
+    padding:7px 14px;border-radius:999px;border:1px solid var(--border);
+    background:var(--bg-card);color:var(--text-muted);transition:all .2s ease;
+  }
+  .filter-chip:hover{border-color:var(--accent);color:var(--text);}
+  .filter-chip.active{
+    background:var(--accent-soft);border-color:var(--accent);color:var(--accent-bright);font-weight:600;
+  }
+  .filter-action-btn{
+    cursor:pointer;font-family:var(--mono);font-size:11.5px;
+    padding:7px 13px;border-radius:999px;border:1px solid var(--border);
+    background:transparent;color:var(--text-dim);transition:all .2s ease;
+  }
+  .filter-action-btn:hover{border-color:var(--accent-2);color:var(--accent-2);}
+  .is-hidden{display:none !important;}
+  .filter-pop{animation:filterIn .3s ease;}
+  @keyframes filterIn{from{opacity:0;transform:translateY(8px) scale(0.99);}to{opacity:1;transform:translateY(0) scale(1);}}
+
+  /* Command Palette Modal */
+  .cmd-backdrop{
+    position:fixed;inset:0;z-index:1200;padding:12vh 20px 20px;
+    background:rgba(6,8,13,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    display:none;align-items:flex-start;justify-content:center;
+  }
+  .cmd-backdrop.open{display:flex;animation:fadePanel .18s ease;}
+  .cmd-dialog{
+    width:100%;max-width:560px;background:var(--bg-elevated);
+    border:1px solid var(--border-strong);border-radius:16px;overflow:hidden;
+    box-shadow:0 28px 80px rgba(0,0,0,0.55);
+  }
+  .cmd-input-wrap{
+    display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border);
+  }
+  .cmd-input{
+    flex:1;background:transparent;border:none;outline:none;color:var(--text);
+    font-family:var(--body);font-size:15px;
+  }
+  .cmd-list{max-height:340px;overflow-y:auto;padding:8px;}
+  .cmd-group-label{
+    font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--text-dim);padding:8px 10px 4px;
+  }
+  .cmd-item{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 12px;border-radius:10px;border:none;background:transparent;
+    color:var(--text);font-family:var(--body);font-size:13.5px;text-align:left;
+    cursor:pointer;transition:background .15s ease;
+  }
+  .cmd-item:hover, .cmd-item.selected{background:var(--accent-soft);color:var(--accent-bright);}
+  .cmd-item .cmd-meta{font-family:var(--mono);font-size:10.5px;color:var(--text-dim);}
+  .cmd-footer{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 16px;border-top:1px solid var(--border);
+    font-family:var(--mono);font-size:10.5px;color:var(--text-dim);
+  }
+
+  /* Toast Notification */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:1300;
+    background:var(--bg-elevated);color:var(--text);
+    border:1px solid var(--accent);border-radius:999px;
+    padding:10px 18px;font-family:var(--mono);font-size:12px;
+    box-shadow:0 16px 40px rgba(0,0,0,0.45);
+    opacity:0;pointer-events:none;transition:opacity .22s ease, transform .22s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* Circular Back-to-Top button */
+  .back-top{
+    position:fixed;right:24px;bottom:24px;z-index:95;width:46px;height:46px;
+    border-radius:50%;border:1px solid var(--border-strong);background:var(--bg-card);
+    color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-card);opacity:0;pointer-events:none;transform:translateY(12px);
+    transition:opacity .25s ease, transform .25s ease, border-color .2s ease;
+  }
+  .back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0);}
+  .back-top:hover{border-color:var(--accent);color:var(--accent);}
+  .back-top svg.ring{position:absolute;inset:0;width:46px;height:46px;transform:rotate(-90deg);}
+  .back-top .ring-bg{fill:none;stroke:var(--border);stroke-width:2.5;}
+  .back-top .ring-fg{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;transition:stroke-dashoffset .08s linear;}
 </style>
 </head>
 <body>
 
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
 <div class="grid-bg"></div>
 <div class="glow"></div>
 <div class="glow-2"></div>
@@ -849,11 +1140,23 @@
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </div>
-    <a href="#contact" class="nav-cta">Let's talk →</a>
-    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-actions">
+      <div class="theme-switch" role="group" aria-label="Switch theme">
+        <button class="theme-btn active" type="button" data-theme-set="midnight" title="Midnight Slate theme" aria-label="Midnight theme">🌙</button>
+        <button class="theme-btn" type="button" data-theme-set="emerald" title="Emerald Carbon theme" aria-label="Emerald theme">🌿</button>
+        <button class="theme-btn" type="button" data-theme-set="daylight" title="Daylight Executive theme" aria-label="Light theme">☀️</button>
+      </div>
+      <button class="cmd-trigger" id="cmdOpenBtn" type="button" aria-label="Open command menu">
+        <span>Jump</span>
+        <span class="cmd-kbd">⌘K</span>
+      </button>
+      <a href="#contact" class="nav-cta">Let's talk →</a>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#about">About</a>
     <a href="#experience">Experience</a>
@@ -864,6 +1167,14 @@
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
+    <div class="mobile-theme-row">
+      <span>THEME</span>
+      <div class="theme-switch" role="group" aria-label="Switch theme">
+        <button class="theme-btn active" type="button" data-theme-set="midnight" aria-label="Midnight theme">🌙</button>
+        <button class="theme-btn" type="button" data-theme-set="emerald" aria-label="Emerald theme">🌿</button>
+        <button class="theme-btn" type="button" data-theme-set="daylight" aria-label="Light theme">☀️</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -873,6 +1184,11 @@
   <section class="hero" id="top">
     <div class="hero-grid">
       <div>
+        <div class="hero-focus-pill">
+          <span class="dot-live"></span>
+          <span>Focus:</span>
+          <span class="hero-focus-text" id="rotatingFocus">Global Amazon Expansion</span>
+        </div>
         <div class="hero-eyebrow"><span class="bracket">[</span> Global Marketplace · Business Strategy &amp; Expansion <span class="bracket">]</span></div>
         <h1>I turn global market<br>intelligence into <span class="accent-text">launch-ready</span><br>brand expansion.</h1>
         <p class="hero-desc">Business Analyst – Global Marketplace at <a class="inline-link" href="https://beautyology.com/" target="_blank" rel="noopener">Beautyology</a>, leading multi-country Amazon expansion for skincare brands <a class="inline-link" href="https://auraviaofficial.com/" target="_blank" rel="noopener">Auravia</a> and <a class="inline-link" href="https://beautyology.com/" target="_blank" rel="noopener">Dermexen</a> across the US, Canada, UK, Germany, and Italy — uniting market analytics, US entity formation, and FDA/MoCRA compliance.</p>
@@ -915,6 +1231,21 @@
           <span id="clock">--:--:--</span>
         </div>
       </div>
+    </div>
+
+    <!-- Interactive 5-Market Command Strip -->
+    <div class="market-strip reveal" id="marketStrip">
+      <div class="market-strip-head">
+        <div class="market-strip-title">🌐 Global Expansion Command — Select Marketplace</div>
+        <div class="market-pills" role="tablist" aria-label="Target Amazon Marketplaces">
+          <button class="market-pill active" type="button" data-market="US" role="tab" aria-selected="true">🇺🇸 US</button>
+          <button class="market-pill" type="button" data-market="CA" role="tab" aria-selected="false">🇨🇦 CA</button>
+          <button class="market-pill" type="button" data-market="UK" role="tab" aria-selected="false">🇬🇧 UK</button>
+          <button class="market-pill" type="button" data-market="DE" role="tab" aria-selected="false">🇩🇪 DE</button>
+          <button class="market-pill" type="button" data-market="IT" role="tab" aria-selected="false">🇮🇹 IT</button>
+        </div>
+      </div>
+      <div class="market-detail" id="marketDetail"></div>
     </div>
   </section>
 
@@ -962,8 +1293,19 @@
     <h2 class="section-title reveal">Where the work happened.</h2>
     <p class="section-sub reveal">Click any role to expand it. Eight positions, one throughline: turning raw data and complex operations into scalable marketplace growth.</p>
 
+    <div class="filter-bar reveal" id="expFilterBar">
+      <div class="filter-chips" role="tablist" aria-label="Filter experience by domain">
+        <button class="filter-chip active" type="button" data-exp-filter="all">All (8)</button>
+        <button class="filter-chip" type="button" data-exp-filter="current">Current</button>
+        <button class="filter-chip" type="button" data-exp-filter="amazon">Amazon &amp; E-commerce</button>
+        <button class="filter-chip" type="button" data-exp-filter="data">Data &amp; Strategy</button>
+        <button class="filter-chip" type="button" data-exp-filter="sales">Growth &amp; Sales</button>
+      </div>
+      <button class="filter-action-btn" id="toggleAllExpBtn" type="button">Expand all roles</button>
+    </div>
+
     <div class="timeline reveal" id="timeline">
-      <div class="tl-item current open">
+      <div class="tl-item current open" data-category="current amazon data">
         <div class="tl-dot"></div>
         <div class="tl-header">
           <div>
@@ -992,7 +1334,7 @@
         </div>
       </div>
 
-      <div class="tl-item">
+      <div class="tl-item" data-category="amazon">
         <div class="tl-dot"></div>
         <div class="tl-header">
           <div>
@@ -1013,7 +1355,7 @@
         </div>
       </div>
 
-      <div class="tl-item">
+      <div class="tl-item" data-category="amazon data">
         <div class="tl-dot"></div>
         <div class="tl-header">
           <div>
@@ -1036,7 +1378,7 @@
         </div>
       </div>
 
-      <div class="tl-item">
+      <div class="tl-item" data-category="amazon">
         <div class="tl-dot"></div>
         <div class="tl-header">
           <div>
@@ -1057,7 +1399,7 @@
         </div>
       </div>
 
-      <div class="tl-item">
+      <div class="tl-item" data-category="amazon data">
         <div class="tl-dot"></div>
         <div class="tl-header">
           <div>
@@ -1078,7 +1420,7 @@
         </div>
       </div>
 
-      <div class="tl-item">
+      <div class="tl-item" data-category="sales">
         <div class="tl-dot"></div>
         <div class="tl-header">
           <div>
@@ -1098,7 +1440,7 @@
         </div>
       </div>
 
-      <div class="tl-item">
+      <div class="tl-item" data-category="data">
         <div class="tl-dot"></div>
         <div class="tl-header">
           <div>
@@ -1116,7 +1458,7 @@
         </div>
       </div>
 
-      <div class="tl-item">
+      <div class="tl-item" data-category="sales">
         <div class="tl-dot"></div>
         <div class="tl-header">
           <div>
@@ -2180,9 +2522,19 @@
     <div class="eyebrow">07 · Projects</div>
     <h2 class="section-title reveal">Tools &amp; intelligence systems I built.</h2>
     <p class="section-sub reveal">Seven projects combining custom AI agents, live web telemetry, multi-niche market intelligence, machine learning, and workflow automation.</p>
+
+    <div class="filter-bar reveal" id="projFilterBar">
+      <div class="filter-chips" role="tablist" aria-label="Filter projects by category">
+        <button class="filter-chip active" type="button" data-proj-filter="all">All (7)</button>
+        <button class="filter-chip" type="button" data-proj-filter="ai">AI &amp; Automation</button>
+        <button class="filter-chip" type="button" data-proj-filter="dashboards">Live Dashboards</button>
+        <button class="filter-chip" type="button" data-proj-filter="ml">ML &amp; Analytics</button>
+      </div>
+    </div>
+
     <div class="proj-grid">
 
-      <div class="proj-card proj-card--highlight proj-card--wide reveal">
+      <div class="proj-card proj-card--highlight proj-card--wide spotlight reveal" data-category="ai">
         <div class="proj-top">
           <span class="proj-tag proj-tag--new">CUSTOM AI AGENT · BEAUTYOLOGY OPS</span>
           <span class="dashboard-date-pill">Auravia &amp; Dermexen Knowledge Base</span>
@@ -2196,7 +2548,7 @@
         </div>
       </div>
 
-      <div class="proj-card proj-card--highlight reveal">
+      <div class="proj-card proj-card--highlight spotlight reveal" data-category="dashboards">
         <div class="proj-top">
           <span class="proj-tag proj-tag--new">OVERVIEW · APPS SCRIPT</span>
           <span class="dashboard-date-pill">Internal Link Restricted</span>
@@ -2211,7 +2563,7 @@
         </div>
       </div>
 
-      <div class="proj-card proj-card--highlight reveal">
+      <div class="proj-card proj-card--highlight spotlight reveal" data-category="dashboards ml">
         <div class="proj-top">
           <span class="proj-tag proj-tag--new">LIVE DASHBOARD · NETLIFY</span>
           <a class="inline-link" style="font-family:var(--mono);font-size:12px;" href="https://markert-analysis-report-beautyology.netlify.app/" target="_blank" rel="noopener">Open App ↗</a>
@@ -2226,7 +2578,7 @@
         </div>
       </div>
 
-      <div class="proj-card reveal">
+      <div class="proj-card spotlight reveal" data-category="ml">
         <div class="proj-top">
           <span class="proj-tag">ML · TIME SERIES</span>
         </div>
@@ -2234,7 +2586,7 @@
         <p>A predictive analytics engine using machine learning and time series analysis to forecast market demand and optimize inventory planning ahead of supplier commitments.</p>
       </div>
 
-      <div class="proj-card reveal">
+      <div class="proj-card spotlight reveal" data-category="dashboards">
         <div class="proj-top">
           <span class="proj-tag">POWER BI · KPI</span>
         </div>
@@ -2242,7 +2594,7 @@
         <p>Real-time performance tracking that automates team KPIs, task assignments, and stockout alerts — eliminating manual reporting across account teams.</p>
       </div>
 
-      <div class="proj-card reveal">
+      <div class="proj-card spotlight reveal" data-category="ai dashboards">
         <div class="proj-top">
           <span class="proj-tag">PYTHON · APPS SCRIPT</span>
         </div>
@@ -2250,7 +2602,7 @@
         <p>An automated CRM that centralizes client profiling and tracks products in real time by ASIN/SKU, keeping sourcing and launch pipelines synchronized.</p>
       </div>
 
-      <div class="proj-card reveal">
+      <div class="proj-card spotlight reveal" data-category="ai">
         <div class="proj-top">
           <span class="proj-tag">n8n · AI AGENT</span>
         </div>
@@ -2376,6 +2728,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           Email
         </a>
+        <button class="contact-link" id="copyEmailBtn" type="button" style="cursor:pointer;color:var(--text);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy Email
+        </button>
         <a class="contact-link" href="https://www.facebook.com/shaid.mahmud.98" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h-2a5 5 0 0 0-5 5v2H6v4h2v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3z"/></svg>
           Facebook
@@ -2397,6 +2753,34 @@
   <button class="fw-lightbox-close" id="fwLightboxClose" aria-label="Close image">✕</button>
   <img id="fwLightboxImg" src="" alt="">
 </div>
+
+<!-- Command Palette Modal (Ctrl/Cmd + K) -->
+<div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Quick navigation">
+  <div class="cmd-dialog">
+    <div class="cmd-input-wrap">
+      <span style="color:var(--accent);font-family:var(--mono);font-size:14px;">⌘</span>
+      <input class="cmd-input" id="cmdInput" type="text" placeholder="Jump to a section, switch framework, change theme…" autocomplete="off">
+      <span class="cmd-kbd">ESC</span>
+    </div>
+    <div class="cmd-list" id="cmdList"></div>
+    <div class="cmd-footer">
+      <span>↑↓ navigate · Enter select</span>
+      <span>Shaid Mahmud Portfolio</span>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Circular Scroll-Progress Back to Top -->
+<button class="back-top" id="backToTop" type="button" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 46 46">
+    <circle class="ring-bg" cx="23" cy="23" r="20"></circle>
+    <circle class="ring-fg" id="backTopRing" cx="23" cy="23" r="20" stroke-dasharray="125.66" stroke-dashoffset="125.66"></circle>
+  </svg>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
 
 <script>
   // Mobile menu
@@ -2606,6 +2990,417 @@
   }
   tick();
   setInterval(tick, 1000);
+
+  // ================= TOAST HELPER =================
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> toastEl.classList.remove('show'), 2300);
+  }
+
+  // ================= THEME SWITCHER (MIDNIGHT / EMERALD / DAYLIGHT) =================
+  const themeButtons = document.querySelectorAll('[data-theme-set]');
+  const themeLabels = {
+    midnight: 'Midnight Slate theme',
+    emerald: 'Emerald Carbon theme',
+    daylight: 'Daylight Executive theme'
+  };
+  function applyTheme(theme, notify){
+    const valid = ['midnight','emerald','daylight'].includes(theme) ? theme : 'midnight';
+    if(valid === 'midnight'){
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', valid);
+    }
+    themeButtons.forEach(btn=>{
+      btn.classList.toggle('active', btn.dataset.themeSet === valid);
+    });
+    try{ localStorage.setItem('shaid-theme', valid); }catch(_){}
+    if(notify) showToast('Switched to ' + themeLabels[valid]);
+  }
+  try{
+    const saved = localStorage.getItem('shaid-theme');
+    if(saved) applyTheme(saved, false);
+  }catch(_){}
+  themeButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=> applyTheme(btn.dataset.themeSet, true));
+  });
+
+  // ================= SCROLL PROGRESS BAR + BACK TO TOP RING =================
+  const scrollProgressBar = document.getElementById('scrollProgressBar');
+  const backToTop = document.getElementById('backToTop');
+  const backTopRing = document.getElementById('backTopRing');
+  const ringCircumference = 2 * Math.PI * 20;
+  function updateScrollUI(){
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.max(0, Math.min(1, scrollTop / maxScroll));
+    if(scrollProgressBar) scrollProgressBar.style.width = (pct * 100) + '%';
+    if(backTopRing) backTopRing.style.strokeDashoffset = (ringCircumference * (1 - pct)).toFixed(2);
+    if(backToTop) backToTop.classList.toggle('visible', scrollTop > 420);
+  }
+  window.addEventListener('scroll', updateScrollUI, {passive:true});
+  window.addEventListener('resize', updateScrollUI);
+  updateScrollUI();
+  if(backToTop){
+    backToTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+  }
+
+  // ================= HERO ROTATING FOCUS =================
+  const focusEl = document.getElementById('rotatingFocus');
+  const focusItems = [
+    'Global Amazon Expansion',
+    'Market & Niche Intelligence',
+    'US LLC & FDA/MoCRA Setup',
+    'AI Agents & Live Dashboards'
+  ];
+  let focusIdx = 0;
+  if(focusEl){
+    setInterval(()=>{
+      focusEl.classList.add('swap');
+      setTimeout(()=>{
+        focusIdx = (focusIdx + 1) % focusItems.length;
+        focusEl.textContent = focusItems[focusIdx];
+        focusEl.classList.remove('swap');
+      }, 240);
+    }, 3200);
+  }
+
+  // ================= INTERACTIVE 5-MARKET COMMAND STRIP =================
+  const marketData = {
+    US: {
+      name: 'United States · Amazon.com',
+      currency: 'USD ($)',
+      focus: 'Primary launch hub — 9 skincare niches analyzed (284 brand entries).',
+      compliance: 'FDA / MoCRA + Amazon TIC Testing',
+      setup: 'US LLC · EIN · W-9/W-8BEN · Liability Insurance',
+      brands: 'Auravia & Dermexen'
+    },
+    CA: {
+      name: 'Canada · Amazon.ca',
+      currency: 'CAD ($)',
+      focus: 'Cross-border North America expansion & pricing localization.',
+      compliance: 'Health Canada cosmetic notification review',
+      setup: 'Trademark filing & CAD payout rail',
+      brands: 'Auravia & Dermexen'
+    },
+    UK: {
+      name: 'United Kingdom · Amazon.co.uk',
+      currency: 'GBP (£)',
+      focus: 'UK skincare benchmarking & competitive keyword positioning.',
+      compliance: 'UK SCPN & labeling gap audit',
+      setup: 'UK IP liaison & GBP disbursement setup',
+      brands: 'Auravia & Dermexen'
+    },
+    DE: {
+      name: 'Germany · Amazon.de',
+      currency: 'EUR (€)',
+      focus: 'Largest EU Amazon marketplace — high active-skincare demand.',
+      compliance: 'EU CPNP & INCI formulation compliance',
+      setup: 'EU trademark strategy & EUR treasury',
+      brands: 'Auravia & Dermexen'
+    },
+    IT: {
+      name: 'Italy · Amazon.it',
+      currency: 'EUR (€)',
+      focus: 'Southern Europe expansion paired with DE pan-EU fulfillment.',
+      compliance: 'EU cosmetics claims & localization check',
+      setup: 'IP protection & cross-border tracking',
+      brands: 'Auravia & Dermexen'
+    }
+  };
+  const marketDetailEl = document.getElementById('marketDetail');
+  const marketPills = document.querySelectorAll('.market-pill[data-market]');
+  function renderMarket(code){
+    const m = marketData[code];
+    if(!m || !marketDetailEl) return;
+    marketPills.forEach(p=>{
+      const active = p.dataset.market === code;
+      p.classList.toggle('active', active);
+      p.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    marketDetailEl.style.animation = 'none';
+    void marketDetailEl.offsetWidth;
+    marketDetailEl.style.animation = '';
+    marketDetailEl.innerHTML = `
+      <div class="market-cell">
+        <div class="k">Marketplace</div>
+        <div class="v">${m.name}</div>
+        <div class="sub">${m.focus}</div>
+      </div>
+      <div class="market-cell">
+        <div class="k">Active Brands</div>
+        <div class="v">${m.brands}</div>
+        <div class="sub">Settlement: ${m.currency}</div>
+      </div>
+      <div class="market-cell">
+        <div class="k">Regulatory Scope</div>
+        <div class="v">${m.compliance}</div>
+      </div>
+      <div class="market-cell">
+        <div class="k">Setup &amp; Legal</div>
+        <div class="v">${m.setup}</div>
+      </div>`;
+  }
+  if(marketDetailEl){
+    renderMarket('US');
+    marketPills.forEach(p=> p.addEventListener('click', ()=> renderMarket(p.dataset.market)));
+  }
+
+  // ================= CURSOR SPOTLIGHT ON CARDS =================
+  document.querySelectorAll('.dash-card, .hero-stat, .dashboard-slot, .fw-tab-btn, .setup-card, .intern-card, .edu-card, .proj-card, .skill-card').forEach(card=>{
+    card.classList.add('spotlight');
+    card.addEventListener('pointermove', (e)=>{
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  });
+
+  // ================= EXPERIENCE FILTER + EXPAND ALL =================
+  const expFilterBtns = document.querySelectorAll('[data-exp-filter]');
+  const tlItems = document.querySelectorAll('.tl-item');
+  const toggleAllExpBtn = document.getElementById('toggleAllExpBtn');
+  expFilterBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const filter = btn.dataset.expFilter;
+      expFilterBtns.forEach(b=> b.classList.toggle('active', b === btn));
+      tlItems.forEach(item=>{
+        const cats = (item.dataset.category || '').split(' ');
+        const show = filter === 'all' || cats.includes(filter);
+        item.classList.toggle('is-hidden', !show);
+        if(show){
+          item.classList.remove('filter-pop');
+          void item.offsetWidth;
+          item.classList.add('filter-pop');
+        }
+      });
+    });
+  });
+  let allExpExpanded = false;
+  if(toggleAllExpBtn){
+    toggleAllExpBtn.addEventListener('click', ()=>{
+      allExpExpanded = !allExpExpanded;
+      tlItems.forEach(item=> item.classList.toggle('open', allExpExpanded));
+      toggleAllExpBtn.textContent = allExpExpanded ? 'Collapse all roles' : 'Expand all roles';
+    });
+  }
+
+  // ================= PROJECTS FILTER =================
+  const projFilterBtns = document.querySelectorAll('[data-proj-filter]');
+  const projCards = document.querySelectorAll('.proj-card');
+  projFilterBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const filter = btn.dataset.projFilter;
+      projFilterBtns.forEach(b=> b.classList.toggle('active', b === btn));
+      projCards.forEach(card=>{
+        const cats = (card.dataset.category || '').split(' ');
+        const show = filter === 'all' || cats.includes(filter);
+        card.classList.toggle('is-hidden', !show);
+        if(show){
+          card.classList.remove('filter-pop');
+          void card.offsetWidth;
+          card.classList.add('filter-pop');
+        }
+      });
+    });
+  });
+
+  // ================= COPY EMAIL BUTTON =================
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  if(copyEmailBtn){
+    copyEmailBtn.addEventListener('click', async ()=>{
+      const email = 'shaidmahmud5555@gmail.com';
+      try{
+        await navigator.clipboard.writeText(email);
+        showToast('Copied: ' + email);
+      }catch(_){
+        showToast('Email: ' + email);
+      }
+    });
+  }
+
+  // ================= COMMAND PALETTE (CTRL/CMD + K) =================
+  const cmdBackdrop = document.getElementById('cmdBackdrop');
+  const cmdInput = document.getElementById('cmdInput');
+  const cmdList = document.getElementById('cmdList');
+  const cmdOpenBtn = document.getElementById('cmdOpenBtn');
+  const cmdActions = [
+    {group:'Navigate', label:'About & Personal Story', meta:'#about', run:()=> jump('#about')},
+    {group:'Navigate', label:'Experience Timeline (8 Roles)', meta:'#experience', run:()=> jump('#experience')},
+    {group:'Navigate', label:'Dashboards & Live Trackers', meta:'#dashboards', run:()=> jump('#dashboards')},
+    {group:'Navigate', label:'Strategic Frameworks (4)', meta:'#framework', run:()=> jump('#framework')},
+    {group:'Navigate', label:'Projects & AI Agents (7)', meta:'#projects', run:()=> jump('#projects')},
+    {group:'Navigate', label:'Skills & Certifications', meta:'#skills', run:()=> jump('#skills')},
+    {group:'Navigate', label:'Contact Shaid', meta:'#contact', run:()=> jump('#contact')},
+    {group:'Frameworks', label:'Open Framework 01 — Amazon Product Research', meta:'10 steps', run:()=>{ switchFramework('panelResearch'); jump('#framework'); }},
+    {group:'Frameworks', label:'Open Framework 02 — Global Business Setup', meta:'7 pillars', run:()=>{ switchFramework('panelSetup'); jump('#framework'); }},
+    {group:'Frameworks', label:'Open Framework 03 — Idea-to-Tool Build', meta:'8 steps', run:()=>{ switchFramework('panelBuild'); jump('#framework'); }},
+    {group:'Frameworks', label:'Open Framework 04 — Data-to-Decision Analytics', meta:'9 steps', run:()=>{ switchFramework('panelAnalytics'); jump('#framework'); }},
+    {group:'Themes', label:'Theme: Midnight Slate', meta:'Dark', run:()=> applyTheme('midnight', true)},
+    {group:'Themes', label:'Theme: Emerald Carbon', meta:'Dark', run:()=> applyTheme('emerald', true)},
+    {group:'Themes', label:'Theme: Daylight Executive', meta:'Light', run:()=> applyTheme('daylight', true)},
+    {group:'Quick Actions', label:'Copy Email Address', meta:'shaidmahmud5555@gmail.com', run:()=> copyEmailBtn && copyEmailBtn.click()},
+    {group:'Quick Actions', label:'Open Beautyology US Market Dashboard', meta:'External ↗', run:()=> window.open('https://markert-analysis-report-beautyology.netlify.app/', '_blank', 'noopener')}
+  ];
+  let cmdSelectedIdx = 0;
+  let cmdFiltered = [];
+  function jump(sel){
+    const el = document.querySelector(sel);
+    if(el) el.scrollIntoView({behavior:'smooth'});
+  }
+  function renderCmd(query){
+    const q = (query || '').trim().toLowerCase();
+    cmdFiltered = cmdActions.filter(a => !q || a.label.toLowerCase().includes(q) || a.group.toLowerCase().includes(q) || a.meta.toLowerCase().includes(q));
+    cmdSelectedIdx = 0;
+    cmdList.innerHTML = '';
+    if(!cmdFiltered.length){
+      cmdList.innerHTML = '<div class="cmd-group-label">No matching commands</div>';
+      return;
+    }
+    const groups = [...new Set(cmdFiltered.map(a=>a.group))];
+    let runningIdx = 0;
+    groups.forEach(g=>{
+      const gl = document.createElement('div');
+      gl.className = 'cmd-group-label';
+      gl.textContent = g;
+      cmdList.appendChild(gl);
+      cmdFiltered.filter(a=>a.group===g).forEach(action=>{
+        const idx = runningIdx++;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cmd-item' + (idx===0?' selected':'');
+        btn.innerHTML = `<span>${action.label}</span><span class="cmd-meta">${action.meta}</span>`;
+        btn.addEventListener('click', ()=>{
+          closeCmd();
+          action.run();
+        });
+        cmdList.appendChild(btn);
+      });
+    });
+  }
+  function openCmd(){
+    if(!cmdBackdrop) return;
+    cmdBackdrop.classList.add('open');
+    cmdInput.value = '';
+    renderCmd('');
+    setTimeout(()=> cmdInput.focus(), 40);
+  }
+  function closeCmd(){
+    if(cmdBackdrop) cmdBackdrop.classList.remove('open');
+  }
+  function updateCmdSelection(){
+    cmdList.querySelectorAll('.cmd-item').forEach((el,i)=>{
+      el.classList.toggle('selected', i === cmdSelectedIdx);
+      if(i === cmdSelectedIdx) el.scrollIntoView({block:'nearest'});
+    });
+  }
+  if(cmdOpenBtn) cmdOpenBtn.addEventListener('click', openCmd);
+  if(cmdBackdrop) cmdBackdrop.addEventListener('click', (e)=>{ if(e.target === cmdBackdrop) closeCmd(); });
+  if(cmdInput){
+    cmdInput.addEventListener('input', ()=> renderCmd(cmdInput.value));
+    cmdInput.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowDown'){
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx + 1) % Math.max(1, cmdFiltered.length);
+        updateCmdSelection();
+      } else if(e.key === 'ArrowUp'){
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx - 1 + Math.max(1, cmdFiltered.length)) % Math.max(1, cmdFiltered.length);
+        updateCmdSelection();
+      } else if(e.key === 'Enter' && cmdFiltered[cmdSelectedIdx]){
+        e.preventDefault();
+        const act = cmdFiltered[cmdSelectedIdx];
+        closeCmd();
+        act.run();
+      }
+    });
+  }
+  document.addEventListener('keydown', (e)=>{
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){
+      e.preventDefault();
+      if(cmdBackdrop.classList.contains('open')) closeCmd();
+      else openCmd();
+    } else if(e.key === 'Escape' && cmdBackdrop && cmdBackdrop.classList.contains('open')){
+      closeCmd();
+    }
+  });
+
+  // ================= AMBIENT DATA-CONSTELLATION CANVAS =================
+  const bgCanvas = document.getElementById('bgCanvas');
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(bgCanvas && !reduceMotion){
+    const ctx = bgCanvas.getContext('2d');
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pointer = {x: -9999, y: -9999};
+    let nodes = [];
+    function resizeCanvas(){
+      w = window.innerWidth;
+      h = window.innerHeight;
+      bgCanvas.width = w * dpr;
+      bgCanvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = w < 760 ? 22 : 42;
+      nodes = Array.from({length: count}, ()=>({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.32,
+        vy: (Math.random() - 0.5) * 0.32,
+        r: Math.random() * 1.6 + 0.9
+      }));
+    }
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('pointermove', (e)=>{ pointer.x = e.clientX; pointer.y = e.clientY; }, {passive:true});
+    window.addEventListener('pointerleave', ()=>{ pointer.x = -9999; pointer.y = -9999; });
+    resizeCanvas();
+
+    function drawCanvas(){
+      const theme = document.documentElement.getAttribute('data-theme');
+      const rgb = theme === 'emerald' ? '16,185,129' : theme === 'daylight' ? '2,132,199' : '56,189,248';
+      ctx.clearRect(0, 0, w, h);
+      for(let i = 0; i < nodes.length; i++){
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if(n.x < 0 || n.x > w) n.vx *= -1;
+        if(n.y < 0 || n.y > h) n.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, 0.38)`;
+        ctx.fill();
+
+        for(let j = i + 1; j < nodes.length; j++){
+          const m = nodes[j];
+          const dx = n.x - m.x, dy = n.y - m.y;
+          const dist = Math.hypot(dx, dy);
+          if(dist < 130){
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = `rgba(${rgb}, ${(1 - dist / 130) * 0.14})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+        const pd = Math.hypot(n.x - pointer.x, n.y - pointer.y);
+        if(pd < 170){
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.strokeStyle = `rgba(${rgb}, ${(1 - pd / 170) * 0.28})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+      requestAnimationFrame(drawCanvas);
+    }
+    requestAnimationFrame(drawCanvas);
+  }
 </script>
 </body>
 </html>
